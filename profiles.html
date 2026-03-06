@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gentlemen d'Exception | LoveConnection</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark-blue: #0A192F;
+            --white: #FFFFFF;
+            --bg-gray: #f4f4f7;
+            --whatsapp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark-blue); background-color: var(--bg-gray); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; color: var(--gold); font-weight: bold; text-decoration: none; }
+        .back-home { text-decoration: none; color: var(--dark-blue); font-weight: 600; font-size: 0.9rem; }
+
+        .page-header {
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 10% 60px;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 15px; font-style: italic; }
+        .divider { width: 80px; height: 3px; background: var(--gold); margin: 25px auto; }
+
+        .profiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 8% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+        .profile-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(197, 160, 89, 0.2); }
+
+        /* --- PHOTOS ENTIÈREMENT VISIBLES --- */
+        .image-container {
+            width: 100%;
+            height: 400px;
+            background-color: #ebebeb; /* Fond neutre si la photo ne remplit pas tout */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 2px solid var(--gold);
+        }
+        .profile-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; /* Affiche toute l'image sans couper */
+        }
+
+        .profile-info { padding: 25px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; }
+        .profile-tag { color: var(--gold); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+        .profile-info h3 { font-size: 1.6rem; margin-bottom: 15px; color: var(--dark-blue); }
+        .profile-desc { font-size: 0.95rem; color: #555; margin-bottom: 25px; flex-grow: 1; font-style: italic; }
+
+        .btn-contact-profile {
+            display: block;
+            padding: 15px;
+            background: var(--dark-blue);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .btn-contact-profile:hover { background: var(--gold); }
+
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp-green);
+            color: white; width: 60px; height: 60px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 30px; z-index: 1000; text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 2.5rem; }
+            .profiles-container { padding: 30px 5%; }
+            .image-container { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">LoveConnection</a>
+        <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Retour Accueil</a>
+    </nav>
+
+    <header class="page-header">
+        <p style="color: var(--gold); letter-spacing: 4px; text-transform: uppercase;">Exclusivité & Sincérité</p>
+        <h1>Profils Masculins</h1>
+        <div class="divider"></div>
+        <p style="max-width: 700px; margin: 0 auto; opacity: 0.9;">
+            Découvrez nos membres vérifiés. Des photos authentiques et des hommes sérieux en quête d'une relation durable.
+        </p>
+    </header>
+
+    <main class="profiles-container">
+
+        <!-- 1. Ethan VORLEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo1.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Ethan V.</h3>
+                <p class="profile-desc">"Travailleur et posé. J’aime les soirées tranquilles, les week-ends en plein air et les conversations vraies."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Ethan%20VORLEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 2. Lucas TREMBAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo2.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Lucas T.</h3>
+                <p class="profile-desc">"Sérieux au travail, simple dans la vie. Prêt à rencontrer quelqu’un qui cherche du vrai, pas du compliqué."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Lucas%20TREMBAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 3. Adrian FALMER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo3.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Adrian F.</h3>
+                <p class="profile-desc">"Je cuisine pour vivre et pour faire plaisir. J’aimerais partager mes passions avec quelqu’un de sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Adrian%20FALMER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 4. Noah KELVARD -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo4.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Noah K.</h3>
+                <p class="profile-desc">"Geek calme et respectueux. Je cherche quelqu’un d’honnête pour une relation stable."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Noah%20KELVARD" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 5. Liam STRAVIK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo5.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Liam S.</h3>
+                <p class="profile-desc">"J’ai construit ma carrière, maintenant j’aimerais construire une vraie relation avec une femme loyale."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Liam%20STRAVIK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 6. Julian MERDAN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo6.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Julian M.</h3>
+                <p class="profile-desc">"J’aime capturer les moments simples. Je cherche une relation douce et vraie, sans artifices."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Julian%20MERDAN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 7. Victor HALSTON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo7.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Victor H.</h3>
+                <p class="profile-desc">"Sportif mais surtout humain. Je veux une relation sincère où chacun peut être lui-même."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Victor%20HALSTON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 8. Nathan DRAVIK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo8.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Nathan D.</h3>
+                <p class="profile-desc">"Calme, réfléchi, fidèle. Je cherche une femme sérieuse qui sait ce qu’elle veut."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Nathan%20DRAVIK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 9. Leo RENDMAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo9.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Leo R.</h3>
+                <p class="profile-desc">"J’aime écouter, apprendre et discuter. Je cherche quelqu’un avec qui partager du vrai."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Leo%20RENDMAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 10. Oliver KODRELL -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo10.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Oliver K.</h3>
+                <p class="profile-desc">"Sociable mais attaché aux choses simples. Je veux une relation honnête, basée sur le respect."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Oliver%20KODRELL" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 11. Dylan MERSK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo11.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Dylan M.</h3>
+                <p class="profile-desc">"Plutôt calme et patient. J’aime marcher, cuisiner, discuter. Relation honnête et durable."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Dylan%20MERSK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 12. Alex TORVEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo12.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Alex T.</h3>
+                <p class="profile-desc">"Créatif mais réservé. Je préfère la sincérité aux jeux. Envie de construire du vrai."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Alex%20TORVEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 13. Mark RALSTER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo13.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Mark R.</h3>
+                <p class="profile-desc">"La musique occupe une grande place. Je cherche quelqu’un avec qui partager un quotidien apaisé."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Mark%20RALSTER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 14. Felix JORVAK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo14.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Felix J.</h3>
+                <p class="profile-desc">"Sérieux, droit et loyal. Je souhaite une relation stable avec une femme authentique."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Felix%20JORVAK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 15. Aaron TELVAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo15.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Aaron T.</h3>
+                <p class="profile-desc">"J’ai beaucoup donné aux autres. Aujourd’hui, je voudrais me donner à une relation vraie."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Aaron%20TELVAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 16. Brian DRELMAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo16.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Brian D.</h3>
+                <p class="profile-desc">"Simple, respectueux, travailleur. Je cherche juste une relation sincère, sans drama."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Brian%20DRELMAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 17. Kevin SOLVARD -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo17.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Kevin S.</h3>
+                <p class="profile-desc">"J’avance vite dans mes projets. Je cherche une relation saine et transparente."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Kevin%20SOLVARD" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 18. James ERLANT -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo18.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>James E.</h3>
+                <p class="profile-desc">"Homme sérieux. J’aimerais rencontrer quelqu’un qui a aussi envie de stabilité."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20James%20ERLANT" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 19. Adam VELSTOR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo19.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Adam V.</h3>
+                <p class="profile-desc">"À l’écoute, gentil, patient. Je veux quelqu’un de vrai, qui ne joue pas avec les sentiments."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Adam%20VELSTOR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 20. Shawn KALVERT -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo20.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Shawn K.</h3>
+                <p class="profile-desc">"Je discute beaucoup au travail. Je cherche quelqu’un de sincère et posé."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Shawn%20KALVERT" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 21. Ryan STREVON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo21.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Ryan S.</h3>
+                <p class="profile-desc">"J’adore les animaux, mais j’aimerais partager mon quotidien avec un cœur sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Ryan%20STREVON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 22. Jason MOLDAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo22.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Jason M.</h3>
+                <p class="profile-desc">"Honnête, travailleur, simple. Je cherche une femme sérieuse pour construire."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Jason%20MOLDAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 23. Mason VERKLEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo23.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Mason V.</h3>
+                <p class="profile-desc">"J’aide les gens à trouver un foyer… j’aimerais trouver le mien avec quelqu’un de vrai."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Mason%20VERKLEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 24. Tyler DRASNOR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo24.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Tyler D.</h3>
+                <p class="profile-desc">"J’ai envie d’une relation honnête, pas de jeux. Quelqu’un qui veut avancer."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Tyler%20DRASNOR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 25. Louis KERMON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo25.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Louis K.</h3>
+                <p class="profile-desc">"La sincérité est la base de tout. Je cherche une relation construite sur cela."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Louis%20KERMON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 26. Hugo FERNIK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo26.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Hugo F.</h3>
+                <p class="profile-desc">"Beaucoup de responsabilités, mais je cherche une relation solide et sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Hugo%20FERNIK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 27. Samuel BROVAN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo27.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Samuel B.</h3>
+                <p class="profile-desc">"Direct, franc et loyal. Je veux construire un amour stable et authentique."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Samuel%20BROVAN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 28. Matteo STARNOV -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo28.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Matteo S.</h3>
+                <p class="profile-desc">"Introverti mais loyal. Je cherche une connexion simple et vraie."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Matteo%20STARNOV" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 29. Johan KREDLIN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo29.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Johan K.</h3>
+                <p class="profile-desc">"Sociable, souriant, mais sérieux en amour. Je cherche une femme sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Johan%20KREDLIN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 30. Elias VORMEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo30.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Elias V.</h3>
+                <p class="profile-desc">"Pas parfait mais honnête. Je veux une relation claire, sans mensonge."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Elias%20VORMEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 31. Robin DAKREN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo31.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Robin D.</h3>
+                <p class="profile-desc">"Calme, réfléchi, posé. Je cherche une relation stable et sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Robin%20DAKREN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 32. Simon TRAVLEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo32.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Simon T.</h3>
+                <p class="profile-desc">"J’aime faire plaisir. Et j’aimerais trouver quelqu’un avec qui partager de bons moments."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Simon%20TRAVLEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 33. Enzo KROLSTER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo33.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Enzo K.</h3>
+                <p class="profile-desc">"J’aime transmettre et apprendre. Je cherche quelqu’un de vrai, pas de façade."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Enzo%20KROLSTER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 34. Maxime NORVAK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo34.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Maxime N.</h3>
+                <p class="profile-desc">"Plutôt discret, mais très sincère. Je veux une relation honnête, sans jeux d’ego."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Maxime%20NORVAK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 35. Theo JARDEN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo35.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Theo J.</h3>
+                <p class="profile-desc">"Plutôt réservé, mais loyal. Je cherche une femme sérieuse pour construire."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Theo%20JARDEN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 36. William TRESNOR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo36.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>William T.</h3>
+                <p class="profile-desc">"J’ai du temps, de l’expérience, et envie d’une relation douce et sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20William%20TRESNOR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 37. Chris VELTON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo37.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Chris V.</h3>
+                <p class="profile-desc">"Créatif et sensible. Je veux une relation simple et vraie, sans chichi."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Chris%20VELTON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 38. Mathieu DERLIN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo38.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Mathieu D.</h3>
+                <p class="profile-desc">"Protecteur, calme, fidèle. Je cherche quelqu’un de sérieux et décidé."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Mathieu%20DERLIN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 39. Karl BRAVON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo66.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Karl B.</h3>
+                <p class="profile-desc">"Je me lève tôt, je travaille dur. J’aime les relations sincères et simples."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Karl%20BRAVON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 40. Yannick TOLMER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo40.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Yannick T.</h3>
+                <p class="profile-desc">"J’aime la clarté dans ma vie comme dans mes relations. Je veux une relation honnête."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Yannick%20TOLMER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 41. Anton KERVALD -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo41.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Anton K.</h3>
+                <p class="profile-desc">"J’aime la clarté dans ma vie comme dans mes relations. Je veux de l'honnêteté."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Anton%20KERVALD" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 42. Arvid DRELSER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo63.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Arvid D.</h3>
+                <p class="profile-desc">"Calme et discret. Je veux une relation vraie et stable, sans faux-semblants."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Arvid%20DRELSER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 43. Milan SORVARD -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo64.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Milan S.</h3>
+                <p class="profile-desc">"Fiable, sérieux, loyal. Je cherche une femme sincère et responsable."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Milan%20SORVARD" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 44. Jonas VERNIK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo44.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Jonas V.</h3>
+                <p class="profile-desc">"Je suis simple, posé, respectueux. Je veux quelque chose de réel et honnête."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Jonas%20VERNIK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 45. Leo FALMER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo46.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Leo F.</h3>
+                <p class="profile-desc">"Doux, patient, positif. Je veux une relation sincère où chacun fait des efforts."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Leo%20FALMER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 46. Axel TREVOK -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo47.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Axel T.</h3>
+                <p class="profile-desc">"Cultivé, calme, observateur. Je cherche quelqu’un qui veut une relation sérieuse."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Axel%20TREVOK" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 47. Ethan MERLIN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo65.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Ethan M.</h3>
+                <p class="profile-desc">"Fiable, organisé et honnête. Je veux une relation stable et sincère."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Ethan%20MERLIN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 48. Victor BREKLAN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo49.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Victor B.</h3>
+                <p class="profile-desc">"Ambitieux mais terre à terre. Je veux quelqu’un avec qui construire du concret."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Victor%20BREKLAN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 49. Nathan SOLVAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo50.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Nathan S.</h3>
+                <p class="profile-desc">"Très à l’écoute, patient. Je veux une relation honnête et équilibrée."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Nathan%20SOLVAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 50. Adrian KRELVAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo52.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Adrian K.</h3>
+                <p class="profile-desc">"Je construis des choses solides chaque jour. Je veux la même chose en amour."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Adrian%20KRELVAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 51. Julian NERLAND -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo53.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Julian N.</h3>
+                <p class="profile-desc">"Connecté, mais en amour je veux quelque chose de vrai et loin des apparences."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Julian%20NERLAND" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 52. Marcus BRELTAN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo54.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Marcus B.</h3>
+                <p class="profile-desc">"Organisé, réfléchi, j'apprécie la transparence. La sincérité est mon pilier."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Marcus%20BRELTAN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 53. Owen KRELVIN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo55.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Owen K.</h3>
+                <p class="profile-desc">"Créatif et sensible, j’aime les discussions vraies. En quête de sincérité."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Owen%20KRELVIN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 54. Isaac TREMLAN -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo56.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Isaac T.</h3>
+                <p class="profile-desc">"Sérieux et engagé, je cherche une relation solide basée sur la confiance."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Isaac%20TREMLAN" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 55. Liam MERSTON -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo62.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Liam M.</h3>
+                <p class="profile-desc">"Bienveillant, je crois au respect. J’ai envie d’aimer honnêtement."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Liam%20MERSTON" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 56. Noah BREKNER -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo61.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Noah B.</h3>
+                <p class="profile-desc">"Calme et loyal, je recherche une relation sincère, sans artifices."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Noah%20BREKNER" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+        <!-- 57. Samuel KRELMAR -->
+        <article class="profile-card">
+            <div class="image-container"><img src="photo60.jpeg" class="profile-img"></div>
+            <div class="profile-info">
+                <span class="profile-tag">Profil Vérifié</span>
+                <h3>Samuel K.</h3>
+                <p class="profile-desc">"Simple, travailleur et honnête. Je veux bâtir une histoire solide."</p>
+                <a href="https://wa.me/+22872268569?text=Je%20souhaite%20en%20savoir%20plus%20sur%20Samuel%20KRELMAR" target="_blank" class="btn-contact-profile">Exprimer mon intérêt</a>
+            </div>
+        </article>
+
+    </main>
+
+    <footer style="background: var(--dark-blue); color: white; padding: 50px 10%; text-align: center;">
+        <h2 style="color: var(--gold); margin-bottom: 20px;">LoveConnection</h2>
+        <p>Agence Matrimoniale de Prestige</p>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 20px;">
+            &copy; 2024 LoveConnection. Tous droits réservés. <br>
+            La confidentialité de nos membres est notre priorité absolue.
+        </p>
+    </footer>
+
+    <a href="https://wa.me/+22872268569?text=Bonjour%20LoveConnection,%20je%20souhaite%20plus%20d'informations." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>

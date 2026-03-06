@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveConnection | Agence Matrimoniale Internationale de Prestige</title>
+    
+    <!-- Polices Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark-blue: #0A192F;
+            --light-gold: #F4EBD0;
+            --white: #FFFFFF;
+            --text-gray: #555;
+            --whatsapp-color: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark-blue); line-height: 1.7; background-color: #fcfcfc; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.8rem; color: var(--gold); font-weight: bold; text-decoration: none; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark-blue); font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.6), rgba(10, 25, 47, 0.6)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        .hero-content { max-width: 900px; animation: fadeInUp 1.5s; }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; font-style: italic; }
+        .hero p { font-size: 1.3rem; margin-bottom: 35px; font-weight: 300; letter-spacing: 1px; }
+
+        .btn-gold {
+            background: var(--gold);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+            display: inline-block;
+            border: 2px solid var(--gold);
+        }
+        .btn-gold:hover { background: transparent; color: var(--gold); }
+
+        /* --- STATS BAR --- */
+        .stats-bar {
+            background: var(--dark-blue);
+            color: var(--light-gold);
+            padding: 40px 10%;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+        }
+        .stat-item h3 { font-size: 2.5rem; margin-bottom: 5px; }
+        .stat-item p { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* --- SECTION COMMENT ÇA MARCHE --- */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 3rem; color: var(--dark-blue); }
+        .section-title p { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; }
+
+        .steps-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .step-card { text-align: center; padding: 30px; transition: 0.3s; }
+        .step-number { width: 60px; height: 60px; background: var(--light-gold); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: bold; font-size: 1.5rem; }
+        .step-card h3 { margin-bottom: 15px; }
+
+        /* --- RÉASSURANCE / VALEURS --- */
+        .values { background-color: #f4f4f4; }
+        .value-item { display: flex; align-items: center; margin-bottom: 30px; text-align: left; }
+        .value-item i { font-size: 2.5rem; color: var(--gold); margin-right: 25px; }
+
+        /* --- TESTIMONIALS --- */
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            font-style: italic;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        /* --- WHATSAPP FLOATING --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--whatsapp-color);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); }
+        .whatsapp-float:before {
+            content: "Contactez-nous";
+            position: absolute;
+            right: 80px;
+            background: white;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            width: 120px;
+            text-align: center;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .whatsapp-float:hover:before { opacity: 1; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark-blue); color: white; padding: 60px 10% 30px; text-align: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .stat-item { margin-bottom: 20px; width: 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">LoveConnection</a>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#methode">Notre Méthode</a></li>
+            <li><a href="#engagement">Engagements</a></li>
+            <li><a href="https://wa.me/+22872268569">Prendre RDV</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="accueil">
+        <div class="hero-content">
+            <p>L'EXCELLENCE DE LA RENCONTRE AMOUREUSE</p>
+            <h1>Où que vous soyez, l'amour n'a pas de frontières.</h1>
+            <p>Une agence matrimoniale exclusive pour les célibataires exigeants à la recherche d'une relation durable et sincère.</p>
+            <a href="https://wa.me/+22872268569?text=Bonjour,%20je%20souhaite%20rejoindre%20l'agence%20LoveConnection." class="btn-gold">
+                <i class="fab fa-whatsapp"></i> COMMENCER VOTRE HISTOIRE
+            </a>
+        </div>
+    </header>
+
+    <!-- Bar de Statistiques -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>5+</h3>
+            <p>Années d'Expérience</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Mariages Célébrés</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Profils Vérifiés</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Accompagnement VIP</p>
+        </div>
+    </div>
+
+    <!-- Section Méthode -->
+    <section id="methode">
+        <div class="section-title">
+            <p>Processus</p>
+            <h2>Comment nous créons des couples</h2>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Entretien Privé</h3>
+                <p>Nous échangeons sur vos valeurs, votre style de vie et vos attentes lors d'un rendez-vous confidentiel.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Sélection Rigoureuse</h3>
+                <p>Nous recherchons parmi notre réseau international le profil qui correspond véritablement à votre âme.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>La mise en contact</h3>
+                <p>Notre équipe analyse vos affinités et organise votre mise en contact pour vous garantir une rencontre de qualité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Engagement & Réassurance -->
+    <section class="values" id="engagement">
+        <div class="section-title">
+            <p>Pourquoi nous choisir ?</p>
+            <h2>Votre sérénité est notre priorité</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px;">
+            <div class="value-item">
+                <i class="fas fa-user-shield"></i>
+                <div>
+                    <h3>Confidentialité Absolue</h3>
+                    <p>Vos photos et informations ne sont jamais publiques. Nous agissons dans la plus grande discrétion.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-check-double"></i>
+                <div>
+                    <h3>Vérification d'Identité</h3>
+                    <p>Chaque membre est rencontré physiquement ou par vidéo pour garantir l'authenticité des profils.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-hand-holding-heart"></i>
+                <div>
+                    <h3>Coach de Vie Intégré</h3>
+                    <p>Nos conseillers vous accompagnent pour lever vos blocages et réussir vos premiers rendez-vous.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section>
+        <div class="section-title">
+            <h2>Ils ont trouvé l'amour</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <div class="testimonial-card">
+                <p>"Grâce à LoveConnection, j'ai rencontré Marc qui vit au Canada alors que j'étais à Paris. Une organisation parfaite !"</p>
+                <br><strong>- Sophie & Marc</strong>
+            </div>
+            <div class="testimonial-card">
+                <p>"Le sérieux de l'agence m'a rassuré. Pas de faux profils, que des personnes qui veulent construire une famille."</p>
+                <br><strong>- Jean-Baptiste</strong>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION : APERÇU DES PROFILS -->
+    <section id="profils" style="background-color: var(--dark-blue); color: white; border-top: 4px solid var(--gold); padding: 80px 10%; text-align: center;">
+        <div class="section-title">
+            <p style="color: var(--gold); letter-spacing: 3px;">EXCLUSIVITÉ</p>
+            <h2 style="color: white; margin-bottom: 25px;">Découvrez nos Membres d'Exception</h2>
+        </div>
+        
+        <p style="max-width: 800px; margin: 0 auto 40px; opacity: 0.9; font-size: 1.1rem; font-weight: 300;">
+            Parcourez une sélection rigoureuse de profils sérieux et vérifiés. Votre futur(e) partenaire se trouve peut-être déjà parmi nos membres en Europe, au Canada ou aux États-Unis.
+        </p>
+        
+        <!-- Le Bouton vers l'autre page -->
+        <a href="profiles.html" class="btn-gold" style="padding: 20px 50px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+            Quelques profils disponibles
+        </a>
+        
+        <p style="margin-top: 25px; font-size: 0.8rem; font-style: italic; color: var(--light-gold);">
+            <i class="fas fa-lock" style="margin-right: 8px;"></i> Accès sécurisé et portraits confidentiels
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">LoveConnection</div>
+        <p>L'agence matrimoniale leader pour les rencontres internationales de qualité.</p>
+        
+        <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2024 LoveConnection. Tous droits réservés.</p>
+    </footer>
+
+    <!-- WhatsApp Flottant -->
+    <a href="https://wa.me/+22872268569?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20l'agence." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
